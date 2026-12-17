@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/*
+ * Design Tokens
+ * - 화면에서는 아래 토큰(bg-surface, text-title-1 …)만 쓴다. stone-500 같은 팔레트 값 직접 사용 X
+ * - 반응형: 모바일 퍼스트. 기본 = 모바일(360px~), sm 640 / md 768 / lg 1024 / xl 1280 에서 확장
+ * - 폰트 단위: rem (루트 16px = 브라우저/OS 글자 크기 설정을 따름). px 고정 금지
+ */
+@theme static {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* Color ─ semantic */
+  --color-brand: #ff5a1f;
+  --color-brand-strong: #e64a12;
+  --color-brand-soft: #fff1eb;
+  --color-ink: #16161a; /* 본문·제목 */
+  --color-ink-sub: #55555e; /* 보조 텍스트 */
+  --color-ink-mute: #8b8b94; /* 캡션·비활성 */
+  --color-canvas: #f6f6f4; /* 페이지 배경 */
+  --color-surface: #ffffff; /* 카드 배경 */
+  --color-surface-sub: #ededea; /* 칩·pill 배경 */
+  --color-line: #e2e2de;
+  --color-danger: #e5383b;
+
+  /*
+   * Typography ─ 모바일 → 데스크톱 (clamp: 360px~1280px 구간에서 자연스럽게 커짐)
+   * 최소 12px(0.75rem) 아래로 내리지 않는다
+   */
+  --text-display: clamp(2.25rem, 1.67rem + 2.6vw, 3.75rem); /* 36 → 60 */
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+
+  --text-title-1: clamp(1.625rem, 1.38rem + 1.1vw, 2.25rem); /* 26 → 36 */
+  --text-title-1--line-height: 1.25;
+  --text-title-1--letter-spacing: -0.02em;
+  --text-title-1--font-weight: 700;
+
+  --text-title-2: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20 → 24 */
+  --text-title-2--line-height: 1.35;
+  --text-title-2--letter-spacing: -0.01em;
+  --text-title-2--font-weight: 700;
+
+  --text-title-3: 1.125rem; /* 18 */
+  --text-title-3--line-height: 1.4;
+  --text-title-3--font-weight: 600;
+
+  --text-body-1: 1rem; /* 16 ─ 본문, input 최소값 (iOS 확대 방지) */
+  --text-body-1--line-height: 1.65;
+
+  --text-body-2: 0.9375rem; /* 15 */
+  --text-body-2--line-height: 1.6;
+
+  --text-label: 0.875rem; /* 14 ─ 버튼, 네비 */
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 600;
+
+  --text-caption: 0.8125rem; /* 13 ─ 날짜, 태그 */
+  --text-caption--line-height: 1.4;
+
+  /* Radius */
+  --radius-card: 1.25rem;
+  --radius-tile: 1.75rem;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-reveal: reveal 0.5s var(--ease-out-soft) both; /* 더 보기로 펼친 항목 */
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%; /* 가로 회전 시 웹뷰 자동 글자 확대 방지 */
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-canvas text-body-1 text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+    word-break: keep-all; /* 한글 단어 단위 줄바꿈 */
+    overflow-wrap: anywhere;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: max(1rem, 16px); /* 16px 미만이면 iOS가 포커스 시 확대 */
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* 노치·홈 인디케이터 영역 (index.html의 viewport-fit=cover와 짝) */
+@utility safe-x {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
