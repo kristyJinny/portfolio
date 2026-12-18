@@ -49,6 +49,25 @@ const data: PortfolioData = {
       ],
     },
     {
+      slug: 'location-community-admin',
+      name: '위치기반 커뮤니티 앱 관리자 웹',
+      summary: '앱과 같은 Supabase를 쓰는 운영용 관리자 웹, 실제 배포까지 1인 풀스택 개발',
+      tags: ['React 19', 'TypeScript', 'Supabase', 'Cloudflare Workers', 'Back Office'],
+      period: { start: '2026-10' },
+      role: '1인 풀스택 개발 (설계 · 프론트 · DB · 배포)',
+      thumb: { tone: 'soft', label: 'Community Admin', caption: 'Supabase', image: 'thumbs/community-admin-login.png' },
+      link: { kind: 'private', reason: 'admin' }, // 배포됨, 비공개 운영 중
+      companyLabel: '개인 프로젝트',
+      highlights: [
+        'Vite + React 19 + TypeScript SPA, 디자인 시안(HTML)을 옮겨 대시보드·회원·콘텐츠·공지/약관·이벤트·배너·관리자 메뉴 구현',
+        'Supabase: 모든 데이터를 admin_* RPC(Postgres 함수)로 처리, RLS·역할별 메뉴 권한, Storage 배너 이미지, Edge Function(관리자 계정 생성·주소 좌표 변환)',
+        '관리자 인증: 5회 실패 시 잠금, 30분 미사용 자동 로그아웃, 슈퍼관리자 전용 메뉴, 활동 로그',
+        '대시보드 차트(일·주·월, 전기간 대비 증감)를 라이브러리 없이 SVG로 구현, 다크 모드 지원',
+        '공공데이터 CSV 등록: 열 연결 → 주소로 좌표 찾기 → 미리보기 → 등록, 재업로드 시 갱신',
+        'Cloudflare Workers 정적 호스팅으로 실제 배포, noindex·iframe 차단 등 보안 헤더 적용',
+      ],
+    },
+    {
       slug: 'fashion-commerce-admin',
       name: '패션 쇼핑몰 관리자 시스템 구축',
       summary: '레거시 관리자 시스템(BO)을 디자인 스타일 가이드 기준으로 React 전환하는 구축 프로젝트',
