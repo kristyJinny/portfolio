@@ -1,7 +1,10 @@
+/** 앱 스토어 링크 (있으면 사이트 링크 옆에 함께 보인다) */
+export type AppLinks = { ios?: string; android?: string }
+
 export type ProjectLink =
-  /** apps: 앱 스토어 링크 (있으면 사이트 링크 옆에 함께 보인다) */
-  | { kind: 'live'; url: string; apps?: { ios?: string; android?: string } }
-  | { kind: 'private'; reason: 'admin' | 'internal' | 'app' }
+  | { kind: 'live'; url: string; apps?: AppLinks }
+  /** 앱 안의 웹뷰처럼 직접 열 수 없는 화면도 apps로 앱 자체는 안내할 수 있다 */
+  | { kind: 'private'; reason: 'admin' | 'internal' | 'app'; apps?: AppLinks }
   | { kind: 'closed' }
   /** 지금 보고 있는 이 사이트 */
   | { kind: 'self' }

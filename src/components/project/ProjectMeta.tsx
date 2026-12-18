@@ -8,6 +8,7 @@ import type { Project } from '@/types'
 /** 사이트 열기 링크(또는 열 수 없는 이유) + 사이트 안 관련 페이지 */
 function SiteLinks({ project }: { project: Project }) {
   const status = linkStatus(project)
+  const apps = 'apps' in project.link ? project.link.apps : undefined
   return (
     <>
       {status.url ? (
@@ -17,13 +18,13 @@ function SiteLinks({ project }: { project: Project }) {
       ) : (
         <span className="text-ink-sub">{status.label}</span>
       )}
-      {project.link.kind === 'live' && project.link.apps?.ios && (
-        <TextLink href={project.link.apps.ios} className="ml-3">
+      {apps?.ios && (
+        <TextLink href={apps.ios} className="ml-3">
           App Store
         </TextLink>
       )}
-      {project.link.kind === 'live' && project.link.apps?.android && (
-        <TextLink href={project.link.apps.android} className="ml-3">
+      {apps?.android && (
+        <TextLink href={apps.android} className="ml-3">
           Google Play
         </TextLink>
       )}
